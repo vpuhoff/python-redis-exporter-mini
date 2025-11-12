@@ -1,0 +1,12 @@
+[project]
+name = "redis-exporter-mini"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "prometheus-client>=0.20.0",
+    "redis>=5.0.0",
+    "pytest>=8.4.2",
+    "grafanalib>=0.7.0",
+]

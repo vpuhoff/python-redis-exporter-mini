@@ -1,0 +1,40 @@
+services:
+  redis:
+    image: redis:7.2
+    container_name: redis-exporter-mini-redis
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./docker/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - ./docker/redis/users.acl:/usr/local/etc/redis/users.acl:ro
+    ports:
+      - "6380:6380"
+
+  exporter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: redis-exporter-mini
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6380
+      REDIS_USERNAME: exporter
+      REDIS_PASSWORD: exporter_password
+      EXPORTER_PORT: 8001
+    ports:
+      - "18001:8001"
+    depends_on:
+      - redis
+
+  load-generator:
+    build:
+      context: .
+      dockerfile: Dockerfile.load
+    container_name: redis-exporter-mini-load
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6380
+      REDIS_USERNAME: exporter
+      REDIS_PASSWORD: exporter_password
+    depends_on:
+      - redis
+

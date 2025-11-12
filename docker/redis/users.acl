@@ -1,0 +1,3 @@
+user default off
+user exporter on >exporter_password ~* +@all
+

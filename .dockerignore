@@ -1,0 +1,15 @@
+.venv
+__pycache__/
+.git
+.gitignore
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.log
+*.tmp
+node_modules/
+dist/
+build/
+docker/redis/*.rdb
+
