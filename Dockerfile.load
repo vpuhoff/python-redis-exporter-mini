@@ -1,4 +1,4 @@
-FROM python:3.9-slim AS base
+FROM python:3.15-slim AS base
 
 ENV PYTHONUNBUFFERED=1 \
     UV_LINK_MODE=copy \
